@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Fitness Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- LOGIN SECTION -->
+    <section id="loginPage" class="login-container">
+        <div class="login-box">
+            <h1>FitTrack ❤️</h1>
+            <p>Your Personal Fitness Coach</p>
+
+            <input type="text" id="username" placeholder="Enter your name">
+            <input type="number" id="userAge" placeholder="Enter your age">
+
+            <button onclick="login()">Start Your Journey</button>
+        </div>
+    </section>
+
+    <!-- MAIN WEBSITE -->
+    <main id="mainPage" style="display:none;">
+
+        <header>
+            <h1>FitTrack</h1>
+            <div>
+                <span id="welcomeUser"></span>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2>Welcome to Your Fitness Dashboard!</h2>
+            <p>Track your daily activities and improve your healthy habits.</p>
+        </section>
+
+        <!-- FITNESS CARDS -->
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>👣 Steps</h3>
+                <h2 id="steps">0</h2>
+                <p>Daily Goal: 10,000</p>
+                <button onclick="addSteps()">Add 500 Steps</button>
+            </div>
+
+            <div class="card">
+                <h3>🔥 Calories</h3>
+                <h2 id="calories">0</h2>
+                <p>Estimated calories burned</p>
+            </div>
+
+            <div class="card">
+                <h3>❤️ Heart Rate</h3>
+                <h2 id="heartRate">72 BPM</h2>
+                <p>Sample reading</p>
+            </div>
+
+            <div class="card">
+                <h3>⏱ Active Time</h3>
+                <h2 id="activeTime">0 min</h2>
+                <p>Daily activity time</p>
+            </div>
+
+        </section>
+
+        <!-- ACTIVITY INPUT -->
+        <section class="section">
+            <h2>Record Your Activity</h2>
+
+            <input type="text" id="activityName"
+                   placeholder="Activity name (e.g. Walking)">
+
+            <input type="number" id="activitySteps"
+                   placeholder="Number of steps">
+
+            <button onclick="saveActivity()">Save Activity</button>
+
+            <h3>Your Activity History</h3>
+            <ul id="activityList"></ul>
+        </section>
+
+        <!-- PERSONALIZED COACH -->
+        <section class="section coach">
+            <h2>🤖 Personal Fitness Coach</h2>
+            <p>Ask your fitness coach for a general wellness suggestion.</p>
+
+            <div id="chatMessages">
+                <p class="bot">Coach: Hello! How can I help you today?</p>
+            </div>
+
+            <input type="text" id="userMessage"
+                   placeholder="Type your message...">
+
+            <button onclick="sendMessage()">Send</button>
+        </section>
+
+        <!-- FITNESS GOALS -->
+        <section class="section">
+            <h2>🎯 Daily Fitness Goal</h2>
+
+            <div class="progress-box">
+                <div id="progressBar"></div>
+            </div>
+
+            <p id="goalText">0% completed</p>
+        </section>
+
+        <!-- CHART -->
+        <section class="section">
+            <h2>📊 Weekly Activity Report</h2>
+            <canvas id="fitnessChart"></canvas>
+        </section>
+
+        <footer>
+            <p>© 2026 FitTrack | Wearable Fitness Tracker Project</p>
+            <p>Demo website – sample fitness data only.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
